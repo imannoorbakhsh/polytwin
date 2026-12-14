@@ -1,0 +1,191 @@
+/* PolyTwin tokens, layered over the OpenBridge "day" palette.
+   ISA-101 grey process graphics; proportions calibrated against ref/NOTES.md (rows 28 px, 1 px borders, flat panels).
+   Colour is reserved for abnormal states (alarm priorities) and the demo slug. */
+:root {
+  --canvas: #dddddd;
+  --panel: #e6e6e6;
+  --panel-border: #b5b5b5;
+  --equipment: #4a4a4a;
+  --equipment-fill: #cfcfcf;
+  --process-line: #5c5c5c;
+  --text: #1e1e1e;
+  --text-muted: #5a5a5a;
+  --band-normal: #c8c8c8;
+  --band-warn: #bdbdbd;
+  --setpoint: #1e1e1e;
+  --p1: #d32f2f;
+  --p2: #f2c200;
+  --p3: #f57c00;
+  --p4: #c2185b;
+  --focus: #1565c0;
+  --slug: #1565c0;
+
+  --font: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'Consolas', 'Menlo', monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 24px;
+  --row-h: 28px;
+  --btn-h: 28px;
+  --pad: 6px;
+  --gap: 8px;
+  --radius: 2px;
+  --border: 1px solid var(--panel-border);
+  --header-h: 44px;
+  --banner-h: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  height: var(--btn-h);
+  padding: 0 10px;
+  cursor: pointer;
+}
+button:hover {
+  background: #f0f0f0;
+}
+button:active {
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.15);
+}
+button[aria-pressed='true'],
+button[aria-current='page'] {
+  background: var(--equipment);
+  color: #fff;
+  border-color: var(--equipment);
+}
+button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+a {
+  color: var(--focus);
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.unit {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  margin-left: 2px;
+}
+.muted {
+  color: var(--text-muted);
+}
+.small {
+  font-size: var(--fs-sm);
+}
+.xs {
+  font-size: var(--fs-xs);
+}
+
+.panel {
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad) 8px 8px;
+  min-width: 0;
+  min-height: 0;
+}
+.panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  margin: 0 0 6px;
+  height: 18px;
+  white-space: nowrap;
+}
+.panel-title .muted {
+  font-weight: 400;
+  font-size: var(--fs-xs);
+}
+.panel-title .right {
+  margin-left: auto;
+}
+
+.badge {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+}
+
+table.grid {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+table.grid th,
+table.grid td {
+  height: var(--row-h);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--band-normal);
+  text-align: left;
+  white-space: nowrap;
+}
+table.grid th {
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+}
+
+/* Unacknowledged alarms flash (ISA-18.2); disabled for reduced motion. */
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.unacked {
+  animation: blink 1s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unacked {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
